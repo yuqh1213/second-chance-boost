@@ -71,9 +71,12 @@
   </section>
 
   <section class="panel" id="ledger" aria-labelledby="ledgerTitle">
-    <h2 id="ledgerTitle">Transparency ledger</h2>
+    <h2 id="ledgerTitle">Transparency ledger — audit trail</h2>
     <p id="total">Total simulated donations: RM 0</p>
+    <p style="font-size:14px">Every simulated donation, new pet and reset is recorded with a timestamp, a running balance and a tamper-evident hash chain. Export the full trail to verify it independently.</p>
     <ul id="entries"><li>No donations yet — try boosting a pet above.</li></ul>
+    <button id="exportCsv" type="button">Export ledger (CSV)</button>
+    <button id="exportJson" type="button">Export ledger (JSON)</button>
     <button id="reset" type="button">Reset demo</button>
   </section>
 <p style="font-size:13px;color:#7a5a44;margin-top:18px">Warm demo photos from Wikimedia Commons under free licences; see image credits in the project docs. Demo pets remain synthetic.</p>
@@ -95,6 +98,26 @@ function breakdown(p){
   return {total:Math.round(Object.values(parts).reduce((a,b)=>a+b,0)),parts};
 }
 function save(){localStorage.setItem('scb_pets',JSON.stringify(pets));localStorage.setItem('scb_ledger',JSON.stringify(ledger));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function hashOf(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');}
+// Normalise entries saved by older versions (time-only, no audit fields).
+ledger=ledger.map((e,i)=>({id:e.id||('legacy-'+i),ts:e.ts||e.time||'',type:e.type||'donation',
+  pet:e.pet||'',label:e.label||'',amt:e.amt||0,balanceAfter:e.balanceAfter??null,
+  prevHash:e.prevHash||'',hash:e.hash||''}));
+function logEvent(type,pet,label,amt){
+  const prev=ledger[0];
+  const entry={id:'evt-'+Date.now().toString(36)+'-'+ledger.length,
+    ts:new Date().toISOString(),type,pet,label,amt,
+    balanceAfter:ledger.reduce((a,e)=>a+(e.type==='donation'?e.amt:0),0)+(type==='donation'?amt:0),
+    prevHash:prev?prev.hash:'GENESIS'};
+  entry.hash=hashOf([entry.id,entry.ts,entry.type,entry.pet,entry.label,entry.amt,entry.balanceAfter,entry.prevHash].join('|'));
+  ledger.unshift(entry);return entry;
+}
+function download(name,content,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
 function render(){
   const sp=document.getElementById('fSpecies').value, sort=document.getElementById('fSort').value;
   let list=pets.map(p=>({...p,...breakdown(p)})).filter(p=>!sp||p.species===sp);
@@ -105,8 +128,8 @@ function render(){
     const level=p.total>=65?'high':p.total>=45?'mid':'low';
     const pct=Math.min(100,Math.round(p.raised/p.goal*100));
     const card=document.createElement('article');card.className='card';
-    card.innerHTML=`${p.img?`<img class="pet" src="${p.img}" alt="Warm photo representing ${p.name} (demo image)">`:''}<h3>${p.name} <span class="risk ${level}">Stay-risk ${p.total}/100</span></h3>
-      <div>${p.species} · ${p.age} yrs · waiting ${p.wait} days · ${p.medical}</div>
+    card.innerHTML=`${p.img?`<img class="pet" src="${esc(p.img)}" alt="Warm photo representing ${esc(p.name)} (demo image)">`:''}<h3>${esc(p.name)} <span class="risk ${level}">Stay-risk ${p.total}/100</span></h3>
+      <div>${esc(p.species)} · ${p.age} yrs · waiting ${p.wait} days · ${esc(p.medical)}</div>
       <p class="why"><strong>Why this score?</strong> Wait +${p.parts.wait.toFixed(0)} · Senior age +${p.parts.age.toFixed(0)} · Medical +${p.parts.medical.toFixed(0)} · Weak profile +${p.parts.profile.toFixed(0)}</p>
       <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
       <div>RM ${p.raised} / RM ${p.goal} (${pct}%)</div><p>Fund a named need:</p>`;
@@ -117,15 +140,15 @@ function render(){
     });
     grid.appendChild(card);
   });
-  const total=ledger.reduce((a,e)=>a+e.amt,0);
-  document.getElementById('total').textContent=`Total simulated donations: RM ${total}`;
+  const total=ledger.reduce((a,e)=>a+(e.type==='donation'?e.amt:0),0);
+  document.getElementById('total').textContent=`Total simulated donations: RM ${total} · ${ledger.length} audit events`;
   document.getElementById('entries').innerHTML=ledger.length
-    ? ledger.map(e=>`<li>${e.time} — RM ${e.amt} → ${e.pet}: ${e.label} (simulated)</li>`).join('')
+    ? ledger.map(e=>`<li>${esc(e.ts)} — [${esc(e.type)}] ${e.type==='donation'?`RM ${e.amt} → `:''}${esc(e.pet)}: ${esc(e.label)}${e.balanceAfter!==null?` · balance RM ${e.balanceAfter}`:''} · #${esc(e.hash||'legacy')}</li>`).join('')
     : '<li>No donations yet — try boosting a pet above.</li>';
 }
 function donate(pet,label,amt){
   const target=pets.find(p=>p.name===pet);if(target)target.raised+=amt;
-  ledger.unshift({time:new Date().toLocaleTimeString(),pet,label,amt});save();render();
+  logEvent('donation',pet,label,amt);save();render();
 }
 document.getElementById('fSpecies').onchange=render;
 document.getElementById('fSort').onchange=render;
@@ -134,9 +157,21 @@ document.getElementById('addForm').onsubmit=e=>{
   pets.push({name:f.get('name'),species:f.get('species'),age:+f.get('age'),wait:+f.get('wait'),
     medical:f.get('medical')||'None',profile:+f.get('profile'),goal:+f.get('goal'),raised:0,
     needs:[["Vet check",100],["Boosted listing",25]]});
+  logEvent('pet_added',f.get('name'),'Fresh-input pet added to demo',0);
   save();render();e.target.reset();
 };
-document.getElementById('reset').onclick=()=>{pets=structuredClone(SEED);ledger=[];save();render();};
+document.getElementById('exportCsv').onclick=()=>{
+  const head='id,timestamp,type,pet,label,amount_rm,balance_after_rm,prev_hash,hash';
+  const rows=[...ledger].reverse().map(e=>[e.id,e.ts,e.type,e.pet,e.label,e.amt,e.balanceAfter??'',e.prevHash,e.hash]
+    .map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','));
+  download('second-chance-boost-ledger.csv',[head,...rows].join('\n'),'text/csv');
+};
+document.getElementById('exportJson').onclick=()=>
+  download('second-chance-boost-ledger.json',JSON.stringify([...ledger].reverse(),null,2),'application/json');
+document.getElementById('reset').onclick=()=>{
+  pets=structuredClone(SEED);ledger=[];
+  logEvent('reset','—','Demo reset to seed pets',0);save();render();
+};
 render();
 </script>
 </body>
