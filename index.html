@@ -5,51 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Second Chance Boost — AI Fur Good Demo</title>
 <style>
-  :root{--green:#7c3f21;--accent:#e07840;--bg:#fff6ec;--card:#fffdf9}
-  *{box-sizing:border-box} body{font-family:system-ui,sans-serif;margin:0;background:var(--bg);color:#222}
-  header{background:linear-gradient(135deg,#8a4b2a,#c46a35);color:#fff;padding:28px 20px}
+  :root{--sand:#F3EAD9;--cream:#FFFDF6;--sage:#7FA38A;--sage-deep:#4E7259;--forest:#2E4638;
+    --coral:#B84A33;--coral-deep:#A63F2B;--honey:#F2C14E;--muted:#55685A;--line:#E3D7BF;
+    --shadow:0 10px 28px rgba(46,70,56,.14)}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;background:var(--sand);color:var(--forest);font-size:16px;line-height:1.55}
+  h1,h2,h3{font-family:Georgia,'Times New Roman',serif;color:var(--forest)}
+  header{background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff;padding:32px 20px}
   .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;max-width:1080px;margin:0 auto}
-  .hero img{width:100%;height:260px;object-fit:cover;border-radius:24px;box-shadow:0 12px 32px rgba(90,45,20,.35)}
+  .hero img{width:100%;height:260px;object-fit:cover;border-radius:18px;box-shadow:var(--shadow)}
   @media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{height:200px}}
-  header h1{margin:0 0 6px;font-size:28px} header p{margin:0;opacity:.92;max-width:760px}
+  header h1{margin:0 0 8px;font-size:28px;color:#fff} header p{margin:0;opacity:.95;max-width:760px}
   main{max-width:1080px;margin:0 auto;padding:20px}
-  .note{background:#fff7e0;border:1px solid #e5c15c;border-radius:8px;padding:10px 14px;font-size:14px}
-  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;align-items:center}
-  select,input{padding:8px;border:1px solid #ccc;border-radius:8px;font:inherit}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
-  .card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(146,90,45,.14);overflow:hidden}
-  .card img.pet{width:calc(100% + 32px);height:210px;object-fit:cover;margin:-16px -16px 14px;display:block}
-  .card h3{margin:0 0 4px} .risk{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
-  .high{background:#fee2e2;color:#991b1b}.mid{background:#fef3c7;color:#92400e}.low{background:#dcfce7;color:#166534}
-  .bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:8px 0}
-  .bar i{display:block;height:100%;background:var(--accent)}
-  .why{font-size:13px;color:#444;background:#f6f6f6;border-radius:8px;padding:8px 10px}
-  button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;margin:4px 4px 0 0;font:inherit}
-  button:hover{background:#c65f2e} button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #93c5fd}
-  section.panel{background:#fffdf9;border-radius:20px;padding:16px;margin-top:20px;box-shadow:0 8px 24px rgba(146,90,45,.12)}
+  .note{background:var(--cream);border:1px solid var(--honey);border-radius:18px;padding:12px 16px;font-size:14px}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0;align-items:center}
+  select,input,textarea{padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--cream);color:var(--forest)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:16px}
+  .card{background:var(--cream);border-radius:18px;padding:16px;box-shadow:var(--shadow);overflow:hidden}
+  .card img.pet{width:calc(100% + 32px);height:210px;object-fit:cover;margin:-16px -16px 12px;display:block;cursor:pointer}
+  .card h3{margin:0 0 4px;font-size:20px;cursor:pointer}
+  .wait-ribbon{display:inline-block;background:var(--honey);color:var(--forest);border-radius:999px;
+    padding:2px 10px;font-size:12px;font-weight:700;vertical-align:3px;margin-left:8px}
+  .risk{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .high{background:#F9DEDC;color:#8F2D24}.mid{background:#F7E8C3;color:#7A5510}.low{background:#DDEBD9;color:#2F5D3A}
+  .bar{height:10px;background:#EADFC8;border-radius:999px;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:var(--sage-deep)}
+  .why{font-size:14px;color:var(--muted);background:#F6F1E3;border-radius:12px;padding:8px 12px}
+  button{background:var(--coral);color:#fff;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;margin:4px 4px 0 0;font:inherit;font-weight:600}
+  button:hover{background:var(--coral-deep)}
+  button.ghost{background:var(--sage-deep);color:#fff} button.ghost:hover{background:var(--forest)}
+  button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sage-deep);outline-offset:2px}
+  section.panel{background:var(--cream);border-radius:18px;padding:16px;margin-top:20px;box-shadow:var(--shadow)}
+  section.panel h2{font-size:20px;margin-top:0}
   #ledger li{font-size:14px;margin:4px 0} label{font-size:14px;display:flex;flex-direction:column;gap:4px}
-  form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
-  .carousel{position:relative;margin:18px 0 4px;border-radius:24px;overflow:hidden;box-shadow:0 12px 32px rgba(146,90,45,.22);background:#3a2415}
+  form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+  .carousel{position:relative;margin:18px 0 4px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:var(--forest)}
   .carousel .track{display:flex;transition:transform .55s ease}
   .carousel figure{flex:0 0 100%;margin:0;position:relative}
+  .carousel figure[data-pet]{cursor:pointer}
   .carousel figure img{width:100%;height:380px;object-fit:cover;display:block}
   @media(max-width:720px){.carousel figure img{height:240px}}
   .carousel figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 16px;color:#fff;
-    background:linear-gradient(transparent,rgba(40,20,8,.82));font-size:15px}
-  .carousel figcaption strong{font-size:19px}
-  .carousel .tag{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;
+    background:linear-gradient(transparent,rgba(46,70,56,.85));font-size:16px}
+  .carousel figcaption strong{font-size:20px;font-family:Georgia,'Times New Roman',serif}
+  .carousel .tag{display:inline-block;background:rgba(255,253,246,.25);border-radius:999px;
     padding:1px 9px;font-size:12px;margin-left:8px;vertical-align:2px}
   .carousel .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;
-    border-radius:50%;background:rgba(255,253,249,.88);color:#7c3f21;font-size:22px;line-height:1;
+    border-radius:50%;background:rgba(255,253,246,.9);color:var(--sage-deep);font-size:22px;line-height:1;
     display:flex;align-items:center;justify-content:center;margin:0;padding:0}
   .carousel .arrow:hover{background:#fff}
   .carousel .prev{left:14px}.carousel .next{right:14px}
   .carousel .dots{position:absolute;right:16px;bottom:14px;z-index:2;display:flex;gap:7px}
-  .carousel .dots button{width:11px;height:11px;border-radius:50%;padding:0;margin:0;
-    background:rgba(255,255,255,.45)}
-  .carousel .dots button[aria-current="true"]{background:#fff;transform:scale(1.25)}
-  .carousel:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .carousel .dots button{width:11px;height:11px;border-radius:50%;padding:0;margin:0;background:rgba(255,253,246,.45)}
+  .carousel .dots button[aria-current="true"]{background:var(--honey);transform:scale(1.25)}
+  .carousel:focus-visible{outline:3px solid var(--sage-deep);outline-offset:2px}
   @media(prefers-reduced-motion:reduce){.carousel .track{transition:none}}
+  .detail-backdrop{position:fixed;inset:0;background:rgba(46,70,56,.55);z-index:50;display:none;
+    align-items:center;justify-content:center;padding:16px}
+  .detail-backdrop.open{display:flex}
+  .detail{background:var(--cream);border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;
+    box-shadow:var(--shadow);position:relative}
+  .detail img.hero-img{width:100%;height:300px;object-fit:cover;display:block;border-radius:18px 18px 0 0}
+  .detail .body{padding:20px 24px 24px}
+  .detail h2{margin:0;font-size:28px;display:inline}
+  .detail .hook{font-family:Georgia,'Times New Roman',serif;font-size:20px;color:var(--sage-deep);margin:8px 0 12px}
+  .detail p{margin:0 0 12px}
+  .detail .basics{font-size:14px;color:var(--muted);border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);padding:8px 0;margin:12px 0}
+  .detail .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;
+    background:rgba(255,253,246,.92);color:var(--forest);font-size:20px;margin:0;padding:0;z-index:2}
+  .detail .close:hover{background:#fff}
+  .detail .synthetic{font-size:12px;color:var(--muted);margin-top:16px}
+  .sim{background:#F6F1E3;border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px 0}
+  .sim h3{margin:0 0 4px;font-size:20px}.sim label{margin-top:12px}
+  .sim input[type=range]{width:100%;accent-color:var(--sage-deep);padding:0;border:0;background:transparent}
+  .sim-out{font-size:20px;font-family:Georgia,'Times New Roman',serif;color:var(--sage-deep);margin:12px 0 4px}
+  .trust-strip{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+  .trust-strip span{background:#F6F1E3;border:1px solid var(--line);border-radius:999px;
+    padding:4px 12px;font-size:12px;font-weight:600;color:var(--sage-deep)}
+  #donateStatus{font-size:14px;color:var(--sage-deep);min-height:22px;margin:8px 0 0}
+
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+  .flow .step{background:#F6F1E3;border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:14px;font-weight:600;color:var(--sage-deep)}
+  .flow .arrow-sep{color:var(--sage-deep);font-weight:700}
+  .notes{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
+  .notes li{background:#F6F1E3;border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+  .notes .who{font-weight:700;color:var(--sage-deep)}
+  .notes .for{font-size:12px;background:var(--honey);color:var(--forest);border-radius:999px;
+    padding:1px 9px;font-weight:700;margin-left:8px;vertical-align:2px}
+  .notes .demo-tag{font-size:12px;color:var(--muted);margin-left:8px}
+  .notes p{margin:4px 0 0}
+  .note-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;align-items:end}
+  .note-form textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:12px;
+    font:inherit;background:var(--cream);color:var(--forest)}
+  .note-status{font-size:14px;color:var(--sage-deep);min-height:22px;margin:8px 0 0}
+  .detail .notes li{background:#fff}
+  @media(max-width:720px){main{padding:12px}.detail .body{padding:16px}
+    .toolbar{gap:8px}.flow .step{font-size:13px;padding:5px 10px}}
+  @media(max-width:720px){.detail-backdrop{padding:0}.detail{max-width:none;max-height:100vh;height:100%;border-radius:0}
+    .detail img.hero-img{border-radius:0;height:240px}}
 </style>
 </head>
 <body>
@@ -67,22 +122,22 @@
       <figure><img src="images/hero.jpg" alt="A cat and dog cuddling together">
         <figcaption><strong>Every animal deserves a second chance</strong><span class="tag">synthetic demo</span><br>
         Long-waiting cats and dogs, boosted first. Photos are illustrative.</figcaption></figure>
-      <figure><img src="images/ah-boy.jpg" alt="Senior dog resting">
+      <figure data-pet="Ah Boy"><img src="images/ah-boy.jpg" alt="Senior dog resting">
         <figcaption><strong>Ah Boy</strong><span class="tag">synthetic demo profile</span><br>
         Senior dog, waiting 412 days — arthritis care funded need by need.</figcaption></figure>
-      <figure><img src="images/susu.jpg" alt="Older cat portrait">
+      <figure data-pet="Susu"><img src="images/susu.jpg" alt="Older cat portrait">
         <figcaption><strong>Susu</strong><span class="tag">synthetic demo profile</span><br>
         11-year-old cat, waiting 520 days — the longest wait in this demo.</figcaption></figure>
-      <figure><img src="images/mimi.jpg" alt="Calico cat">
+      <figure data-pet="Mimi"><img src="images/mimi.jpg" alt="Calico cat">
         <figcaption><strong>Mimi</strong><span class="tag">synthetic demo profile</span><br>
         One-eyed calico, waiting 356 days — vaccination and dental check named.</figcaption></figure>
-      <figure><img src="images/bobby.jpg" alt="Smiling dog">
+      <figure data-pet="Bobby"><img src="images/bobby.jpg" alt="Smiling dog">
         <figcaption><strong>Bobby</strong><span class="tag">synthetic demo profile</span><br>
         Smiling through a skin allergy, waiting 210 days.</figcaption></figure>
-      <figure><img src="images/kopi.jpg" alt="Young mixed-breed dog">
+      <figure data-pet="Kopi"><img src="images/kopi.jpg" alt="Young mixed-breed dog">
         <figcaption><strong>Kopi</strong><span class="tag">synthetic demo profile</span><br>
         Young and hopeful, waiting 98 days — nearly fully funded.</figcaption></figure>
-      <figure><img src="images/luna.jpg" alt="Tabby cat with blue eyes">
+      <figure data-pet="Luna"><img src="images/luna.jpg" alt="Tabby cat with blue eyes">
         <figcaption><strong>Luna</strong><span class="tag">synthetic demo profile</span><br>
         Blue-eyed youngster, waiting just 34 days — proof early boosts work.</figcaption></figure>
     </div>
@@ -116,9 +171,40 @@
       <label>Waiting (days)<input name="wait" type="number" min="0" max="3000" value="300" required></label>
       <label>Medical need<input name="medical" maxlength="40" placeholder="None"></label>
       <label>Profile completeness (0–1)<input name="profile" type="number" min="0" max="1" step="0.1" value="0.5" required></label>
+      <label>Listing photos<input name="photos" type="number" min="0" max="10" step="1" value="2" required></label>
       <label>Goal (RM)<input name="goal" type="number" min="10" max="10000" value="500" required></label>
       <button type="submit">Score &amp; add</button>
     </form>
+  </section>
+
+
+  <section class="panel" aria-labelledby="flowTitle">
+    <h2 id="flowTitle">Where the money goes</h2>
+    <div class="flow" aria-label="Money flow: donor funds a named need, a licensed provider settles to the verified rescuer or clinic, and the hash-chained ledger reconciles every gift">
+      <span class="step">💛 Donor funds a named need</span><span class="arrow-sep" aria-hidden="true">→</span>
+      <span class="step">🏥 Verified rescuer / clinic</span><span class="arrow-sep" aria-hidden="true">→</span>
+      <span class="step">⛓ Hash-chained ledger reconciles it</span>
+    </div>
+    <p style="font-size:14px;margin:8px 0 0">In this demo checkout is simulated (sandbox) — no real charges. In production a licensed payment provider would settle to the verified shelter or rescuer account, and the ledger below would reconcile each named need against payout status.</p>
+  </section>
+
+  <section class="panel" id="guestbook" aria-labelledby="guestbookTitle">
+    <h2 id="guestbookTitle">💌 Messages of encouragement</h2>
+    <p style="font-size:14px;margin:0">Leave a kind word for an animal who is still waiting. Example notes below are clearly labelled synthetic demo notes — not real customer reviews. Your note is stored only in this browser.</p>
+    <ul class="notes" id="noteList"></ul>
+    <form class="note-form" id="noteForm">
+      <label>For
+        <select name="pet" id="notePet" aria-label="Animal this message is for"></select>
+      </label>
+      <label>Your nickname
+        <input name="nickname" maxlength="24" required placeholder="e.g. Kind visitor" autocomplete="off">
+      </label>
+      <label>Message (max 240 characters, no links)
+        <textarea name="message" maxlength="240" rows="2" required placeholder="Hang in there — your person is coming."></textarea>
+      </label>
+      <button type="submit">Leave a message</button>
+    </form>
+    <p class="note-status" id="noteStatus" role="status" aria-live="polite"></p>
   </section>
 
   <section class="panel" id="ledger" aria-labelledby="ledgerTitle">
@@ -129,18 +215,59 @@
     <button id="exportCsv" type="button">Export ledger (CSV)</button>
     <button id="exportJson" type="button">Export ledger (JSON)</button>
     <button id="reset" type="button">Reset demo</button>
+    <div class="trust-strip" aria-label="Safeguards and operating cost">
+      <span>🛡 Sandbox payments — no real charges</span>
+      <span>🛡 Duplicate-donation guard (10s)</span>
+      <span>⛓ Hash-chained ledger — export &amp; verify</span>
+      <span>🌿 Hosting + inference ≈ $0 per 1,000 users</span>
+    </div>
+    <p id="donateStatus" role="status" aria-live="polite"></p>
   </section>
-<p style="font-size:13px;color:#7a5a44;margin-top:18px">Warm demo photos from Wikimedia Commons under free licences; see image credits in the project docs. Demo pets remain synthetic.</p>
+<p style="font-size:13px;color:var(--muted);margin-top:18px">Warm demo photos from Wikimedia Commons under free licences; see image credits in the project docs. Demo pets remain synthetic.</p>
+  <div class="detail-backdrop" id="detailBackdrop">
+    <article class="detail" role="dialog" aria-modal="true" aria-labelledby="detailName">
+      <button class="close" id="detailClose" type="button" aria-label="Close story">×</button>
+      <div id="detailContent"></div>
+    </article>
+  </div>
 </main>
 <script>
 const SEED=[
- {name:"Ah Boy",img:"images/ah-boy.jpg",species:"Dog",age:9,wait:412,medical:"Arthritis care",profile:0.4,goal:600,raised:185,needs:[["Vet visit",120],["Joint supplement (1 mo)",60],["Boosted listing",25]]},
- {name:"Mimi",img:"images/mimi.jpg",species:"Cat",age:7,wait:356,medical:"One eye",profile:0.5,goal:450,raised:210,needs:[["Vaccination",80],["Dental check",90],["Boosted listing",25]]},
- {name:"Kopi",img:"images/kopi.jpg",species:"Dog",age:3,wait:98,medical:"None",profile:0.9,goal:300,raised:260,needs:[["Neutering",150],["Boosted listing",25]]},
- {name:"Susu",img:"images/susu.jpg",species:"Cat",age:11,wait:520,medical:"Kidney diet",profile:0.3,goal:700,raised:96,needs:[["Blood test",140],["Renal food (1 mo)",110],["Boosted listing",25]]},
- {name:"Bobby",img:"images/bobby.jpg",species:"Dog",age:5,wait:210,medical:"Skin allergy",profile:0.6,goal:500,raised:175,needs:[["Allergy meds",70],["Medicated bath",45],["Boosted listing",25]]},
- {name:"Luna",img:"images/luna.jpg",species:"Cat",age:1,wait:34,medical:"None",profile:1.0,goal:250,raised:230,needs:[["Spaying",130],["Boosted listing",25]]}
+ {name:"Ah Boy",img:"images/ah-boy.jpg",species:"Dog",age:9,wait:412,medical:"Arthritis care",profile:0.4,photos:2,goal:600,raised:185,needs:[["Vet visit",120],["Joint supplement (1 mo)",60],["Boosted listing",25]]},
+ {name:"Mimi",img:"images/mimi.jpg",species:"Cat",age:7,wait:356,medical:"One eye",profile:0.5,photos:3,goal:450,raised:210,needs:[["Vaccination",80],["Dental check",90],["Boosted listing",25]]},
+ {name:"Kopi",img:"images/kopi.jpg",species:"Dog",age:3,wait:98,medical:"None",profile:0.9,photos:6,goal:300,raised:260,needs:[["Neutering",150],["Boosted listing",25]]},
+ {name:"Susu",img:"images/susu.jpg",species:"Cat",age:11,wait:520,medical:"Kidney diet",profile:0.3,photos:1,goal:700,raised:96,needs:[["Blood test",140],["Renal food (1 mo)",110],["Boosted listing",25]]},
+ {name:"Bobby",img:"images/bobby.jpg",species:"Dog",age:5,wait:210,medical:"Skin allergy",profile:0.6,photos:4,goal:500,raised:175,needs:[["Allergy meds",70],["Medicated bath",45],["Boosted listing",25]]},
+ {name:"Luna",img:"images/luna.jpg",species:"Cat",age:1,wait:34,medical:"None",profile:1.0,photos:8,goal:250,raised:230,needs:[["Spaying",130],["Boosted listing",25]]}
 ];
+
+// Original synthetic stories: personality first, then facts. No invented breed/medical certainty.
+const STORIES={
+ "Ah Boy":{sex:"Male",size:"Medium",hook:"Slow mornings, warm sun patches, and a tail that still thumps for visitors.",
+  story:["Ah Boy arrived as an older gentleman whose family could no longer keep him, and he has waited patiently ever since, watching younger dogs get chosen first.",
+  "His days are gentle: a short amble, a long nap in the warmest corner, and a hopeful lean against any knee that stops beside him. Stiff joints slow him down, but never his welcome.",
+  "He would love a calm home with soft bedding, few stairs, and someone who thinks a slow walk and good company are the whole point."]},
+ "Susu":{sex:"Female",size:"Small",hook:"A quiet shadow who has waited longest — and still believes someone is coming.",
+  story:["Susu came to the shelter when her person moved away, and at eleven she has now waited longer than any other animal in this demo.",
+  "She spends her days in a sunny basket, eating her special kidney-friendly meals without fuss and greeting familiar voices with a slow blink. New people take a little time; patience is repaid in trust.",
+  "A peaceful home, a warm lap, and a steady routine would suit her best — she asks for very little and gives calm back in return."]},
+ "Mimi":{sex:"Female",size:"Small",hook:"One eye, double the charm — Mimi sees the best in everyone.",
+  story:["Mimi was found as a stray with an eye that could not be saved. She recovered bravely, learned her new depth perception in days, and never looked back.",
+  "Now she is the shelter's greeter: first to the front, chirping at visitors, batting at toy mice with surprising accuracy for a one-eyed hunter.",
+  "She would thrive in a home that wants an affectionate, playful companion and does not mind being followed from room to room like a small calico shadow."]},
+ "Bobby":{sex:"Male",size:"Medium",hook:"Itchy skin, unshakeable grin — Bobby is optimism with four legs.",
+  story:["Bobby was surrendered when his skin allergy needed more care than his family could manage. Regular baths and medication keep him comfortable, and his smile never left.",
+  "He loves people, short games of fetch, and rolling in grass he probably should not roll in. Bath time is tolerated with theatrical sighs and immediate forgiveness.",
+  "An active-ish home happy to keep up his simple care routine would get a loyal, funny friend who treats every day like a good one."]},
+ "Kopi":{sex:"Male",size:"Medium",hook:"Young, hopeful, and named after coffee — Kopi wakes up every room.",
+  story:["Kopi was picked up wandering near a row of coffee shops, thin but friendly, tail wagging at everyone who passed. He has filled out beautifully since.",
+  "He is learning leash manners and basic cues quickly, plays well with other dogs, and crashes hard after a good run, snoring like a tiny engine.",
+  "A home ready for training, play, and a dog who will grow up alongside them would be perfect — he is nearly fully funded and ready to go."]},
+ "Luna":{sex:"Female",size:"Small",hook:"Blue eyes, brave heart — Luna is proof that early boosts work.",
+  story:["Luna arrived as a young stray and, thanks to a complete profile and early attention, has waited only a short time compared with the seniors here.",
+  "She is curious about everything: dangling strings, cardboard boxes, the exact spot where the sun lands at noon. She purrs loudly and sleeps louder.",
+  "Almost any loving home would suit her, especially one that wants a playful young cat and understands she will supervise all household activities."]}
+};
 let pets=JSON.parse(localStorage.getItem('scb_pets')||'null')||structuredClone(SEED);
 let ledger=JSON.parse(localStorage.getItem('scb_ledger')||'[]');
 function breakdown(p){
@@ -169,6 +296,164 @@ function download(name,content,type){
   a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
+// --- What-if simulation: exact age/photo terms from the Notebook model ---
+// Coefficients are the full-refit standardised logistic-regression weights in
+// notebook/model_report.json (photo_0 +0.2288, log_age_months +0.2174,
+// photo_1 +0.1073, photo_5_plus -0.0828, ...), with the training-set feature
+// scales (sd) from the same refit. Only the log-odds *change* is used, holding
+// every other feature fixed; it is anchored to the demo heuristic score and
+// labelled simulation, not a live prediction for these fictional pets.
+const MODEL_TERMS={ // name: [standardised coefficient, training sd]
+ log_age_months:[0.217361,1.020105],age_years_capped:[-0.067231,1.460973],
+ age_0_2m:[-0.168760,0.489745],age_3_6m:[0.071431,0.449972],
+ age_7_12m:[0.073546,0.339786],age_13_60m:[0.051755,0.366056],
+ age_over_60m:[0.041188,0.159568],photo_amt_capped:[0.027908,2.533054],
+ photo_0:[0.228843,0.149086],photo_1:[0.107256,0.403772],
+ photo_5_plus:[-0.082815,0.463016],dog_x_log_age:[0.173357,1.252992],
+ cat_x_log_age:[0.004450,1.014998],dog_age_7_12m:[0.034496,0.246579],
+ cat_age_7_12m:[0.065404,0.252029],dog_age_over_12m:[0.043318,0.334379],
+ cat_age_over_12m:[0.047474,0.232402],dog_x_photos:[0.031792,2.546260],
+ cat_x_photos:[-0.004017,2.553482],log_age_x_photos:[0.091504,5.641460],
+ photos_per_quantity:[0.072077,2.339410],
+ photos5plus_age_over_12m:[-0.021686,0.201393],
+ photo0_age_over_6m:[-0.025332,0.097531]};
+function modelFeatures(species,ageMonths,photos){ // mirrors notebook/analysis.py numeric_features (quantity=1)
+  const age=Math.max(ageMonths,0), ph=Math.min(Math.max(photos,0),10);
+  const dog=species==='Dog'?1:0, cat=species==='Cat'?1:0, la=Math.log1p(age);
+  return {log_age_months:la,age_years_capped:Math.min(age,120)/12,
+    age_0_2m:age<=2?1:0,age_3_6m:age>=3&&age<=6?1:0,age_7_12m:age>=7&&age<=12?1:0,
+    age_13_60m:age>=13&&age<=60?1:0,age_over_60m:age>60?1:0,
+    photo_amt_capped:ph,photo_0:ph===0?1:0,photo_1:ph===1?1:0,photo_5_plus:ph>=5?1:0,
+    dog_x_log_age:dog*la,cat_x_log_age:cat*la,
+    dog_age_7_12m:dog&&age>=7&&age<=12?1:0,cat_age_7_12m:cat&&age>=7&&age<=12?1:0,
+    dog_age_over_12m:dog&&age>12?1:0,cat_age_over_12m:cat&&age>12?1:0,
+    dog_x_photos:dog*ph,cat_x_photos:cat*ph,log_age_x_photos:la*ph,
+    photos_per_quantity:ph,photos5plus_age_over_12m:ph>=5&&age>12?1:0,
+    photo0_age_over_6m:ph===0&&age>6?1:0};
+}
+function simulate(p,ageYears,photos){
+  const base=modelFeatures(p.species,p.age*12,p.photos??2);
+  const next=modelFeatures(p.species,ageYears*12,photos);
+  let dLogOdds=0;
+  for(const k in MODEL_TERMS){const [w,sd]=MODEL_TERMS[k];dLogOdds+=w*(next[k]-base[k])/sd;}
+  const oddsRatio=Math.exp(dLogOdds);
+  const p0=Math.min(.97,Math.max(.03,breakdown(p).total/100));
+  const odds=p0/(1-p0)*oddsRatio, p1=odds/(1+odds);
+  return {score:Math.round(p1*1000)/10,deltaPoints:Math.round((p1-p0)*1000)/10,
+    oddsRatio,dLogOdds};
+}
+// --- Duplicate-donation guard: same pet+need+amount within 10s is blocked ---
+let lastDonations=JSON.parse(localStorage.getItem('scb_last_donations')||'{}');
+function donationGuard(pet,label,amt,now=Date.now()){
+  const key=pet+'|'+label+'|'+amt, last=lastDonations[key]||0;
+  if(now-last<10000) return {ok:false,waitMs:10000-(now-last)};
+  lastDonations[key]=now;
+  localStorage.setItem('scb_last_donations',JSON.stringify(lastDonations));
+  return {ok:true};
+}
+// --- Story share card: pure Canvas, B-palette, synthetic label kept ---
+function shareCardData(p,st){
+  return {name:p.name,wait:p.wait,hook:st.hook,img:p.img||'',
+    label:'Synthetic demo profile',site:'Second Chance Boost — AI Fur Good demo'};
+}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+  const words=text.split(' ');let line='',lines=0;
+  for(const w of words){
+    if(ctx.measureText(line+' '+w).width>maxWidth&&line){
+      ctx.fillText(line,x,y);y+=lineHeight;line=w;lines++;
+      if(lines>=maxLines-1)break;
+    }else line=line?line+' '+w:w;
+  }
+  if(line)ctx.fillText(line,x,y);
+  return y;
+}
+async function downloadShareCard(p,st){
+  const d=shareCardData(p,st), W=1080,H=1350;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#F3EAD9';ctx.fillRect(0,0,W,H);            // sand
+  ctx.fillStyle='#FFFDF6';                                   // cream card
+  ctx.beginPath();ctx.roundRect(48,48,W-96,H-96,36);ctx.fill();
+  const ix=88,iy=88,iw=W-176,ih=640;
+  ctx.save();ctx.beginPath();ctx.roundRect(ix,iy,iw,ih,36);ctx.clip();
+  if(d.img){
+    const img=new Image();img.src=d.img;
+    try{await img.decode();}catch(e){}
+    if(img.naturalWidth){
+      const sc=Math.max(iw/img.naturalWidth,ih/img.naturalHeight);
+      ctx.drawImage(img,ix+(iw-img.naturalWidth*sc)/2,iy+(ih-img.naturalHeight*sc)/2,
+        img.naturalWidth*sc,img.naturalHeight*sc);
+    }else{ctx.fillStyle='#7FA38A';ctx.fillRect(ix,iy,iw,ih);}
+  }else{ctx.fillStyle='#7FA38A';ctx.fillRect(ix,iy,iw,ih);
+    ctx.fillStyle='#FFFDF6';ctx.font='160px Georgia,serif';ctx.textAlign='center';
+    ctx.fillText('🐾',W/2,iy+ih/2+56);ctx.textAlign='left';}
+  ctx.restore();
+  ctx.fillStyle='#F2C14E';                                   // honey wait ribbon
+  ctx.beginPath();ctx.roundRect(ix,iy+ih-64,430,52,26);ctx.fill();
+  ctx.fillStyle='#2E4638';ctx.font='700 30px system-ui,sans-serif';
+  ctx.fillText('waiting '+d.wait+' days',ix+28,iy+ih-28);
+  ctx.font='72px Georgia,serif';ctx.fillText(d.name,ix,iy+ih+104);
+  ctx.fillStyle='#4E7259';ctx.font='italic 40px Georgia,serif';
+  const yEnd=wrapText(ctx,d.hook,ix,iy+ih+176,iw,54,3);
+  ctx.fillStyle='#68796B';ctx.font='28px system-ui,sans-serif';
+  ctx.fillText(d.label+' · illustrative photo',ix,H-168);
+  ctx.fillStyle='#E8735A';ctx.font='700 32px system-ui,sans-serif';
+  ctx.fillText('🐾 '+d.site,ix,H-112);
+  const a=document.createElement('a');
+  a.href=cv.toDataURL('image/png');
+  a.download='second-chance-'+d.name.toLowerCase().replace(/\s+/g,'-')+'.png';
+  a.click();
+}
+
+// --- Encouragement guestbook: labelled synthetic examples + moderated local notes ---
+const SEED_NOTES=[
+ {pet:"Susu",nickname:"Demo note",demo:true,message:"Example encouragement: the longest wait deserves the warmest welcome home."},
+ {pet:"Ah Boy",nickname:"Demo note",demo:true,message:"Example encouragement: slow walks and sunny naps — senior dogs are treasures."},
+ {pet:"Mimi",nickname:"Demo note",demo:true,message:"Example encouragement: one eye, double the charm. Someone will see it."}
+];
+let userNotes=JSON.parse(localStorage.getItem('scb_notes')||'[]');
+let lastNoteAt=+localStorage.getItem('scb_last_note_at')||0;
+const NOTE_BANNED=['http','www.','casino','crypto','free money','buy now','viagra','spam','fuck','shit','bitch','傻逼','诈骗','加微信','刷单'];
+function validateNote(nickname,message,pet,existing,lastAt,now){
+  const nick=String(nickname||'').trim(), msg=String(message||'').trim();
+  if(nick.length<2||nick.length>24) return {ok:false,reason:'Nickname must be 2–24 characters.'};
+  if(msg.length<2||msg.length>240) return {ok:false,reason:'Message must be 2–240 characters.'};
+  const low=(nick+' '+msg).toLowerCase();
+  if(/(https?:\/\/|www\.|[a-z0-9-]+\.(com|net|org|io|my|cn|xyz|top)\b)/i.test(low))
+    return {ok:false,reason:'Links are not allowed in messages.'};
+  if(NOTE_BANNED.some(w=>low.includes(w)))
+    return {ok:false,reason:'That message was filtered by the moderation rules. Please keep it kind and link-free.'};
+  if(now-lastAt<30000)
+    return {ok:false,reason:'Slow down a little — one message every 30 seconds keeps the wall spam-free. Wait '+Math.ceil((30000-(now-lastAt))/1000)+'s.'};
+  const norm=msg.toLowerCase().replace(/\s+/g,' ');
+  if(existing.some(n=>n.pet===pet&&String(n.message).trim().toLowerCase().replace(/\s+/g,' ')===norm))
+    return {ok:false,reason:'That exact message is already on the wall for '+pet+'.'};
+  return {ok:true,nickname:nick,message:msg};
+}
+function allNotes(){return [...userNotes,...SEED_NOTES];}
+function noteItemHtml(n){
+  return `<li><span class="who">${esc(n.nickname)}</span><span class="for">for ${esc(n.pet)}</span>`+
+    (n.demo?'<span class="demo-tag">synthetic demo note</span>':'<span class="demo-tag">visitor note (this browser)</span>')+
+    `<p>${esc(n.message)}</p></li>`;
+}
+function renderNotes(){
+  const list=document.getElementById('noteList');
+  if(list)list.innerHTML=allNotes().map(noteItemHtml).join('');
+  const sel=document.getElementById('notePet');
+  if(sel){const cur=sel.value;
+    sel.innerHTML=pets.map(p=>`<option>${esc(p.name)}</option>`).join('');
+    if([...sel.options].some(o=>o.value===cur))sel.value=cur;}
+}
+function submitNote(pet,nickname,message,now=Date.now()){
+  const v=validateNote(nickname,message,pet,allNotes(),lastNoteAt,now);
+  if(!v.ok)return v;
+  userNotes.unshift({pet,nickname:v.nickname,message:v.message,demo:false,ts:new Date(now).toISOString()});
+  lastNoteAt=now;
+  localStorage.setItem('scb_notes',JSON.stringify(userNotes));
+  localStorage.setItem('scb_last_note_at',String(lastNoteAt));
+  renderNotes();
+  return {ok:true};
+}
 function render(){
   const sp=document.getElementById('fSpecies').value, sort=document.getElementById('fSort').value;
   let list=pets.map(p=>({...p,...breakdown(p)})).filter(p=>!sp||p.species===sp);
@@ -179,11 +464,16 @@ function render(){
     const level=p.total>=65?'high':p.total>=45?'mid':'low';
     const pct=Math.min(100,Math.round(p.raised/p.goal*100));
     const card=document.createElement('article');card.className='card';
-    card.innerHTML=`${p.img?`<img class="pet" src="${esc(p.img)}" alt="Warm photo representing ${esc(p.name)} (demo image)">`:''}<h3>${esc(p.name)} <span class="risk ${level}">Stay-risk ${p.total}/100</span></h3>
+    card.innerHTML=`${p.img?`<img class="pet" src="${esc(p.img)}" alt="Warm photo representing ${esc(p.name)} (demo image)">`:''}<h3>${esc(p.name)}<span class="wait-ribbon">waiting ${p.wait} days</span> <span class="risk ${level}">Stay-risk ${p.total}/100</span></h3>
       <div>${esc(p.species)} · ${p.age} yrs · waiting ${p.wait} days · ${esc(p.medical)}</div>
       <p class="why"><strong>Why this score?</strong> Wait +${p.parts.wait.toFixed(0)} · Senior age +${p.parts.age.toFixed(0)} · Medical +${p.parts.medical.toFixed(0)} · Weak profile +${p.parts.profile.toFixed(0)}</p>
       <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
       <div>RM ${p.raised} / RM ${p.goal} (${pct}%)</div><p>Fund a named need:</p>`;
+    const meet=document.createElement('button');meet.type='button';meet.className='ghost';
+    meet.textContent='Meet '+p.name+' — read the story';meet.onclick=()=>openDetail(p.name);
+    card.appendChild(meet);
+    const img=card.querySelector('img.pet');if(img)img.onclick=()=>openDetail(p.name);
+    const h=card.querySelector('h3');if(h)h.onclick=()=>openDetail(p.name);
     p.needs.forEach(([label,amt])=>{
       const b=document.createElement('button');b.type='button';
       b.textContent=`${label} · RM ${amt}`;b.onclick=()=>donate(p.name,label,amt);
@@ -196,17 +486,27 @@ function render(){
   document.getElementById('entries').innerHTML=ledger.length
     ? ledger.map(e=>`<li>${esc(e.ts)} — [${esc(e.type)}] ${e.type==='donation'?`RM ${e.amt} → `:''}${esc(e.pet)}: ${esc(e.label)}${e.balanceAfter!==null?` · balance RM ${e.balanceAfter}`:''} · #${esc(e.hash||'legacy')}</li>`).join('')
     : '<li>No donations yet — try boosting a pet above.</li>';
+  renderNotes();
 }
 function donate(pet,label,amt){
+  const guard=donationGuard(pet,label,amt);
+  const status=document.getElementById('donateStatus');
+  if(!guard.ok){
+    if(status)status.textContent='Duplicate blocked: that exact simulated donation was just recorded. Wait '+
+      Math.ceil(guard.waitMs/1000)+'s to repeat it — safeguards keep the ledger honest.';
+    return false;
+  }
   const target=pets.find(p=>p.name===pet);if(target)target.raised+=amt;
   logEvent('donation',pet,label,amt);save();render();
+  if(status)status.textContent='Simulated donation recorded for '+pet+' (sandbox, no real charge).';
+  return true;
 }
 document.getElementById('fSpecies').onchange=render;
 document.getElementById('fSort').onchange=render;
 document.getElementById('addForm').onsubmit=e=>{
   e.preventDefault();const f=new FormData(e.target);
   pets.push({name:f.get('name'),species:f.get('species'),age:+f.get('age'),wait:+f.get('wait'),
-    medical:f.get('medical')||'None',profile:+f.get('profile'),goal:+f.get('goal'),raised:0,
+    medical:f.get('medical')||'None',profile:+f.get('profile'),photos:+f.get('photos'),goal:+f.get('goal'),raised:0,
     needs:[["Vet check",100],["Boosted listing",25]]});
   logEvent('pet_added',f.get('name'),'Fresh-input pet added to demo',0);
   save();render();e.target.reset();
@@ -219,11 +519,113 @@ document.getElementById('exportCsv').onclick=()=>{
 };
 document.getElementById('exportJson').onclick=()=>
   download('second-chance-boost-ledger.json',JSON.stringify([...ledger].reverse(),null,2),'application/json');
+document.getElementById('noteForm').onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const r=submitNote(f.get('pet'),f.get('nickname'),f.get('message'));
+  const st=document.getElementById('noteStatus');
+  if(r.ok){st.textContent='Thank you — your encouragement is on the wall (stored in this browser only).';e.target.reset();renderNotes();}
+  else st.textContent=r.reason;
+};
 document.getElementById('reset').onclick=()=>{
-  pets=structuredClone(SEED);ledger=[];
+  pets=structuredClone(SEED);ledger=[];userNotes=[];lastNoteAt=0;
+  localStorage.setItem('scb_notes','[]');localStorage.setItem('scb_last_note_at','0');
   logEvent('reset','—','Demo reset to seed pets',0);save();render();
 };
 render();
+
+
+// --- Animal detail story layer ---
+let lastFocus=null;
+function openDetail(name){
+  const p=pets.find(x=>x.name===name);if(!p)return;
+  const st=STORIES[name]||{sex:'—',size:'—',hook:'A second chance is waiting.',
+    story:['This demo profile was added through the fresh-input test.','Every long-waiting animal deserves to be seen first.','A warm home and a named need funded would change everything.']};
+  const b=breakdown(p);
+  const why=b.total>=65?'a long wait, senior age or medical needs push the stay-risk up, so the boost puts this animal first'
+    :b.total>=45?'a growing wait and profile gaps raise the stay-risk, so an early boost helps'
+    :'a shorter wait keeps the stay-risk lower — early attention is working';
+  const box=document.getElementById('detailContent');
+  box.innerHTML=`${p.img?`<img class="hero-img" src="${esc(p.img)}" alt="Warm photo representing ${esc(p.name)} (demo image)">`:''}
+    <div class="body">
+    <h2 id="detailName">${esc(p.name)}</h2><span class="wait-ribbon">waiting ${p.wait} days</span>
+    <p class="hook">${esc(st.hook)}</p>
+    ${st.story.map(t=>`<p>${esc(t)}</p>`).join('')}
+    <p class="basics">${esc(p.species)} · ${esc(st.sex)} · ${p.age} yrs · ${esc(st.size)} · ${esc(p.medical)} · RM ${p.raised} / RM ${p.goal} raised</p>
+    <p class="why"><strong>Why stay-risk ${b.total}/100?</strong> Because ${why} (wait +${b.parts.wait.toFixed(0)} · age +${b.parts.age.toFixed(0)} · medical +${b.parts.medical.toFixed(0)} · profile +${b.parts.profile.toFixed(0)}).</p>
+    <div class="sim" aria-label="What-if risk simulation">
+      <h3>What if…? <span style="font-size:12px;color:var(--muted)">simulation</span></h3>
+      <p style="font-size:14px;color:var(--muted);margin:0">Drag the listing features. The change uses the Notebook model's real age/photo coefficients (standardised logistic regression, AUC 0.6889), anchored to the demo score above — a simulation, not a live prediction.</p>
+      <label>Listing photos: <strong id="simPhotosVal">${p.photos??2}</strong>
+        <input type="range" id="simPhotos" min="0" max="8" step="1" value="${p.photos??2}"></label>
+      <label>Age (years): <strong id="simAgeVal">${p.age}</strong>
+        <input type="range" id="simAge" min="0" max="15" step="0.5" value="${p.age}"></label>
+      <p class="sim-out" id="simOut" aria-live="polite"></p>
+      <p style="font-size:14px;color:var(--muted);margin:0" id="simWhy"></p>
+    </div>
+    <p>Fund a named need for ${esc(p.name)}:</p>
+    <div id="detailNeeds"></div>
+    <p><button type="button" class="ghost" id="shareCard">⬇ Download story share card (PNG)</button></p>
+    <h3 style="margin:20px 0 4px">💌 Encouragement for ${esc(p.name)}</h3>
+    <ul class="notes">${allNotes().filter(n=>n.pet===p.name).map(noteItemHtml).join('')||'<li>No messages yet — be the first kind word.</li>'}</ul>
+    <form class="note-form" id="detailNoteForm">
+      <label>Your nickname<input name="nickname" maxlength="24" required placeholder="e.g. Kind visitor" autocomplete="off"></label>
+      <label>Message (max 240, no links)<textarea name="message" maxlength="240" rows="2" required placeholder="Hang in there — your person is coming."></textarea></label>
+      <button type="submit">Leave a message</button>
+    </form>
+    <p class="note-status" id="detailNoteStatus" role="status" aria-live="polite"></p>
+    <p class="synthetic">Synthetic demo profile — story and photo are illustrative, payments are simulated (sandbox).</p>
+    </div>`;
+  const needsBox=box.querySelector('#detailNeeds');
+  p.needs.forEach(([label,amt])=>{
+    const btn=document.createElement('button');btn.type='button';
+    btn.textContent=`${label} · RM ${amt}`;
+    btn.onclick=()=>{if(donate(p.name,label,amt))openDetail(p.name);};
+    needsBox.appendChild(btn);
+  });
+  const simPhotos=box.querySelector('#simPhotos'), simAge=box.querySelector('#simAge');
+  function updateSim(){
+    const ph=+simPhotos.value, ag=+simAge.value, r=simulate(p,ag,ph);
+    box.querySelector('#simPhotosVal').textContent=ph;
+    box.querySelector('#simAgeVal').textContent=ag;
+    const arrow=r.deltaPoints<0?'▼':r.deltaPoints>0?'▲':'●';
+    box.querySelector('#simOut').textContent=
+      'Simulated stay-risk '+r.score.toFixed(1)+'/100  '+arrow+' '+(r.deltaPoints>0?'+':'')+r.deltaPoints.toFixed(1)+' pts';
+    box.querySelector('#simWhy').textContent=
+      'Long-wait odds ×'+r.oddsRatio.toFixed(2)+' vs the current listing. '+
+      (ph<=1?'Zero or one photo carries the biggest penalty (no-photo coefficient +0.2288, among the largest; real starter data: 72.43% of no-photo profiles waited over 30 days vs 48.40% with 5+).'
+       :ph>(p.photos??2)&&r.oddsRatio<1?'A fuller photo set helps here — the model sweet spot is roughly 2–5 photos.'
+       :ph>5?'Past ~5 photos the model association flattens and can reverse (interaction terms) — more is not automatically better, and coefficients are associations, not causes.'
+       :ph<(p.photos??2)?'Fewer photos hurt: photo count is a real model feature, not decoration.'
+       :ag>p.age?'Older listings wait longer in the model (log-age coefficient +0.2174) — exactly why seniors get boosted first.'
+       :ag<p.age?'Younger listings move faster in the model — early boosts keep it that way.'
+       :'Move a slider to see how listing quality changes the odds.');
+  }
+  simPhotos.oninput=updateSim; simAge.oninput=updateSim; updateSim();
+  box.querySelector('#shareCard').onclick=()=>downloadShareCard(p,st);
+  box.querySelector('#detailNoteForm').onsubmit=e=>{
+    e.preventDefault();const f=new FormData(e.target);
+    const r=submitNote(p.name,f.get('nickname'),f.get('message'));
+    if(r.ok)openDetail(p.name);
+    else box.querySelector('#detailNoteStatus').textContent=r.reason;
+  };
+  lastFocus=document.activeElement;
+  document.getElementById('detailBackdrop').classList.add('open');
+  document.getElementById('detailClose').focus();
+}
+function closeDetail(){
+  document.getElementById('detailBackdrop').classList.remove('open');
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.getElementById('detailClose').onclick=closeDetail;
+document.getElementById('detailBackdrop').addEventListener('click',e=>{
+  if(e.target.id==='detailBackdrop')closeDetail();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.getElementById('detailBackdrop').classList.contains('open'))closeDetail();
+});
+document.querySelectorAll('.carousel figure[data-pet]').forEach(f=>{
+  f.addEventListener('click',()=>openDetail(f.dataset.pet));
+});
 
 // --- Animal carousel: autoplay, arrows, dots, swipe, keyboard; pauses on hover/focus ---
 (function(){
