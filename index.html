@@ -29,6 +29,27 @@
   section.panel{background:#fffdf9;border-radius:20px;padding:16px;margin-top:20px;box-shadow:0 8px 24px rgba(146,90,45,.12)}
   #ledger li{font-size:14px;margin:4px 0} label{font-size:14px;display:flex;flex-direction:column;gap:4px}
   form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+  .carousel{position:relative;margin:18px 0 4px;border-radius:24px;overflow:hidden;box-shadow:0 12px 32px rgba(146,90,45,.22);background:#3a2415}
+  .carousel .track{display:flex;transition:transform .55s ease}
+  .carousel figure{flex:0 0 100%;margin:0;position:relative}
+  .carousel figure img{width:100%;height:380px;object-fit:cover;display:block}
+  @media(max-width:720px){.carousel figure img{height:240px}}
+  .carousel figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 16px;color:#fff;
+    background:linear-gradient(transparent,rgba(40,20,8,.82));font-size:15px}
+  .carousel figcaption strong{font-size:19px}
+  .carousel .tag{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;
+    padding:1px 9px;font-size:12px;margin-left:8px;vertical-align:2px}
+  .carousel .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;
+    border-radius:50%;background:rgba(255,253,249,.88);color:#7c3f21;font-size:22px;line-height:1;
+    display:flex;align-items:center;justify-content:center;margin:0;padding:0}
+  .carousel .arrow:hover{background:#fff}
+  .carousel .prev{left:14px}.carousel .next{right:14px}
+  .carousel .dots{position:absolute;right:16px;bottom:14px;z-index:2;display:flex;gap:7px}
+  .carousel .dots button{width:11px;height:11px;border-radius:50%;padding:0;margin:0;
+    background:rgba(255,255,255,.45)}
+  .carousel .dots button[aria-current="true"]{background:#fff;transform:scale(1.25)}
+  .carousel:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){.carousel .track{transition:none}}
 </style>
 </head>
 <body>
@@ -39,6 +60,36 @@
 </div></header>
 <main>
   <p class="note"><strong>Demo pet cards are synthetic and clearly labelled; payments are simulated (sandbox).</strong> Real official starter-data context: among 14,993 historical profiles, 49.73% waited over 30 days; no-photo profiles waited over 30 days 72.43% of the time. Our real-data model reached 5-fold ROC-AUC 0.6889. The browser score is an explainable demo heuristic, not a live prediction for these fictional pets. Judges: add your own pet below to test fresh inputs.</p>
+
+  <section class="carousel" id="carousel" aria-roledescription="carousel"
+    aria-label="Meet the demo animals (synthetic profiles, illustrative photos)" tabindex="0">
+    <div class="track" id="carouselTrack">
+      <figure><img src="images/hero.jpg" alt="A cat and dog cuddling together">
+        <figcaption><strong>Every animal deserves a second chance</strong><span class="tag">synthetic demo</span><br>
+        Long-waiting cats and dogs, boosted first. Photos are illustrative.</figcaption></figure>
+      <figure><img src="images/ah-boy.jpg" alt="Senior dog resting">
+        <figcaption><strong>Ah Boy</strong><span class="tag">synthetic demo profile</span><br>
+        Senior dog, waiting 412 days — arthritis care funded need by need.</figcaption></figure>
+      <figure><img src="images/susu.jpg" alt="Older cat portrait">
+        <figcaption><strong>Susu</strong><span class="tag">synthetic demo profile</span><br>
+        11-year-old cat, waiting 520 days — the longest wait in this demo.</figcaption></figure>
+      <figure><img src="images/mimi.jpg" alt="Calico cat">
+        <figcaption><strong>Mimi</strong><span class="tag">synthetic demo profile</span><br>
+        One-eyed calico, waiting 356 days — vaccination and dental check named.</figcaption></figure>
+      <figure><img src="images/bobby.jpg" alt="Smiling dog">
+        <figcaption><strong>Bobby</strong><span class="tag">synthetic demo profile</span><br>
+        Smiling through a skin allergy, waiting 210 days.</figcaption></figure>
+      <figure><img src="images/kopi.jpg" alt="Young mixed-breed dog">
+        <figcaption><strong>Kopi</strong><span class="tag">synthetic demo profile</span><br>
+        Young and hopeful, waiting 98 days — nearly fully funded.</figcaption></figure>
+      <figure><img src="images/luna.jpg" alt="Tabby cat with blue eyes">
+        <figcaption><strong>Luna</strong><span class="tag">synthetic demo profile</span><br>
+        Blue-eyed youngster, waiting just 34 days — proof early boosts work.</figcaption></figure>
+    </div>
+    <button class="arrow prev" id="carouselPrev" type="button" aria-label="Previous animal">‹</button>
+    <button class="arrow next" id="carouselNext" type="button" aria-label="Next animal">›</button>
+    <div class="dots" id="carouselDots" role="tablist" aria-label="Choose slide"></div>
+  </section>
 
   <div class="toolbar" role="search">
     <label>Species
@@ -173,6 +224,45 @@ document.getElementById('reset').onclick=()=>{
   logEvent('reset','—','Demo reset to seed pets',0);save();render();
 };
 render();
+
+// --- Animal carousel: autoplay, arrows, dots, swipe, keyboard; pauses on hover/focus ---
+(function(){
+  const root=document.getElementById('carousel'), track=document.getElementById('carouselTrack');
+  const slides=[...track.children], dotsBox=document.getElementById('carouselDots');
+  let i=0, timer=null;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  slides.forEach((s,n)=>{
+    const d=document.createElement('button');d.type='button';d.setAttribute('role','tab');
+    d.setAttribute('aria-label','Slide '+(n+1)+' of '+slides.length);
+    d.onclick=()=>{go(n);restart();};dotsBox.appendChild(d);
+  });
+  const dots=[...dotsBox.children];
+  function go(n){
+    i=(n+slides.length)%slides.length;
+    track.style.transform='translateX(-'+(i*100)+'%)';
+    slides.forEach((s,k)=>s.setAttribute('aria-hidden',k!==i));
+    dots.forEach((d,k)=>d.setAttribute('aria-current',k===i?'true':'false'));
+  }
+  function play(){ if(!reduced&&!timer) timer=setInterval(()=>go(i+1),4000); }
+  function stop(){ clearInterval(timer);timer=null; }
+  function restart(){ stop();play(); }
+  document.getElementById('carouselPrev').onclick=()=>{go(i-1);restart();};
+  document.getElementById('carouselNext').onclick=()=>{go(i+1);restart();};
+  root.addEventListener('mouseenter',stop); root.addEventListener('mouseleave',play);
+  root.addEventListener('focusin',stop);   root.addEventListener('focusout',play);
+  root.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){go(i-1);restart();}
+    if(e.key==='ArrowRight'){go(i+1);restart();}
+  });
+  let startX=null;
+  root.addEventListener('pointerdown',e=>{startX=e.clientX;stop();});
+  root.addEventListener('pointerup',e=>{
+    if(startX!==null&&Math.abs(e.clientX-startX)>40) go(i+(e.clientX<startX?1:-1));
+    startX=null;play();
+  });
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():play());
+  go(0);play();
+})();
 </script>
 </body>
 </html>
