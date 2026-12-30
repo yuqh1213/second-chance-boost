@@ -133,6 +133,16 @@
   .detail{background:var(--cream);border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;
     box-shadow:var(--shadow);position:relative}
   .detail img.hero-img{width:100%;height:300px;object-fit:cover;display:block;border-radius:18px 18px 0 0}
+  /* Face-focus fixes (2026-12-31 audit): only images whose faces were
+     cropped get an object-position; frame sizes unchanged. */
+  .carousel figure:first-child img{object-position:50% 28%}
+  .carousel figure[data-pet="Ah Boy"] img{object-position:50% 78%}
+  .carousel figure[data-pet="Susu"] img{object-position:50% 18%}
+  .carousel figure[data-pet="Bobby"] img{object-position:50% 42%}
+  .carousel figure[data-pet="Luna"] img{object-position:50% 56%}
+  .detail img.hero-img[src*="susu"]{object-position:50% 8%}
+  .detail img.hero-img[src*="luna"]{object-position:50% 42%}
+  .detail img.hero-img[src*="bobby"]{object-position:50% 38%}
   .detail .body{padding:20px 24px 24px}
   .detail h2{margin:0;font-size:32px;font-weight:800;display:inline}
   .detail .hook{font-family:Georgia,'Times New Roman',serif;font-size:20px;color:var(--sage-deep);margin:8px 0 12px}
